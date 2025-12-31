@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg1:#1b0036;
+  --bg2:#050008;
+  --glass:rgba(255,255,255,0.08);
+  --pink:#ffafcc;
+  --lav:#cdb4db;
+  --blue:#bde0fe;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,var(--bg1),var(--bg2));
+  color:#fff;
+  font-family:'Comic Sans MS',cursive;
+  overflow:hidden;
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:24px;
+  box-sizing:border-box;
+}
+.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  animation:fade 1.2s ease;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.card{
+  background:var(--glass);
+  border-radius:24px;
+  padding:26px;
+  max-width:420px;
+  width:100%;
+  line-height:1.65;
+  box-shadow:0 0 30px rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+}
+
+h2,h3{
+  font-weight:normal;
+  text-align:center;
+}
+
+/* HEART */
+.heart{
+  width:82px;height:82px;
+  background:#ff6f91;
+  transform:rotate(-45deg);
+  position:relative;
+  margin:26px auto;
+  cursor:pointer;
+}
+.heart:before,.heart:after{
+  content:"";
+  width:82px;height:82px;
+  background:#ff6f91;
+  border-radius:50%;
+  position:absolute;
+}
+.heart:before{top:-41px;left:0}
+.heart:after{left:41px;top:0}
+
+button{
+  background:#ffe0ec;
+  color:#000;
+  border:none;
+  padding:10px 26px;
+  border-radius:22px;
+  font-size:15px;
+  margin-top:18px;
+  cursor:pointer;
+}
+
+/* FIREWORKS */
+.firework{
+  position:absolute;
+  width:6px;height:6px;
+  border-radius:50%;
+  animation:burst 1.8s ease-out forwards;
+}
+@keyframes burst{
+  from{transform:scale(0);opacity:1}
+  to{transform:scale(22);opacity:0}
+}
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  width:6px;height:6px;
+  animation:fall 4s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg)}
+}
+
+/* RESPONSIVE TEXT */
+@media (min-width: 768px){
+  .card{max-width:520px}
+  body{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+  <div class="card">
+    <h2>A little surprise for you 🤍</h2>
+    <p style="text-align:center">Tap & hold the heart</p>
+    <div class="heart" id="heart"></div>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+  <h2>Before this year begins…</h2>
+  <div class="card">
+    <p>
+      Let’s gently leave behind<br>
+      the things that made life heavy.<br><br>
+      Stress. Bad days. Distance.<br><br>
+      They don’t belong to your 2026 🤍
+    </p>
+  </div>
+  <button onclick="next(3)">Continue</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+  <div class="card">
+    <h2>🎫 A gentle promise</h2>
+    <p style="text-align:center">
+      Unlimited care 🤍<br>
+      Quiet happiness 🌙<br>
+      No expiry date
+    </p>
+  </div>
+  <button onclick="next(4)">Read message</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+  <h2>For Kajal 🤍</h2>
+  <div class="card">
+    <h3>Happy New Year 2026</h3>
+
+    <p>
+      I hope this year brings you calm mornings,<br>
+      peaceful nights,<br>
+      and little moments that make you smile<br>
+      without any reason.
+      <br><br>
+      No matter what this year holds for you,<br>
+      I hope you always feel supported,<br>
+      valued,<br>
+      and understood.
+      <br><br>
+      May every challenge turn into strength,<br>
+      every doubt into confidence,<br>
+      and every hard day into growth.
+      <br><br>
+      May 2026 feel gentle,<br>
+      warm,<br>
+      and quietly beautiful —<br>
+      just like you 🤍
+    </p>
+
+    <p style="text-align:right;margin-top:14px">
+      — With care 🌙
+    </p>
+  </div>
+</div>
+
+<script>
+let hold;
+
+/* Desktop + Mobile support */
+const heart=document.getElementById("heart");
+heart.addEventListener("mousedown",()=>hold=setTimeout(()=>next(2),700));
+heart.addEventListener("touchstart",()=>hold=setTimeout(()=>next(2),700));
+document.addEventListener("mouseup",()=>clearTimeout(hold));
+document.addEventListener("touchend",()=>clearTimeout(hold));
+
+function next(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById("s"+n).classList.add('active');
+  fireworks();
+  confetti();
+}
+
+function fireworks(){
+  for(let i=0;i<7;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*60+"vh";
+    f.style.background=[varColor()][0];
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1800);
+  }
+}
+
+function confetti(){
+  for(let i=0;i<16;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=[varColor()][0];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+function varColor(){
+  const colors=["#ffafcc","#ffd6e8","#cdb4db","#bde0fe"];
+  return [colors[Math.floor(Math.random()*colors.length)]];
+}
+</script>
+
+</body>
+</html>
